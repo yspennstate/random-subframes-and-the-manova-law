@@ -1,0 +1,26 @@
+n=1024 l=4 d=307 alpha=0.50 coherence=0.7850 formula=0.7785
+  MANOVA edges 0.0418 0.9582
+  cosets kept  13 removed  16  smallest -0.0000 largest 1.000000  outside [lo,hi]: 29
+  cosets kept  17 removed  14  smallest -0.0000 largest 1.000000  outside [lo,hi]: 31
+  cosets kept  23 removed  21  smallest -0.0000 largest 1.000000  outside [lo,hi]: 44
+  cosets kept  13 removed  16  smallest -0.0000 largest 1.000000  outside [lo,hi]: 29
+  cosets kept  10 removed  11  smallest -0.0000 largest 1.000000  outside [lo,hi]: 21
+  cosets kept  18 removed  25  smallest -0.0000 largest 1.000000  outside [lo,hi]: 43
+  cosets kept  14 removed  19  smallest -0.0000 largest 1.000000  outside [lo,hi]: 33
+  cosets kept  15 removed  16  smallest -0.0000 largest 1.000000  outside [lo,hi]: 31
+n=1024 l=8 d=307 alpha=0.50 coherence=0.3681 formula=0.3336
+  MANOVA edges 0.0418 0.9582
+  cosets kept   1 removed   0  smallest 0.0492 largest 1.000000  outside [lo,hi]: 1
+  cosets kept   0 removed   1  smallest 0.0000 largest 0.950863  outside [lo,hi]: 1
+  cosets kept   1 removed   1  smallest 0.0000 largest 1.000000  outside [lo,hi]: 2
+  cosets kept   1 removed   0  smallest 0.0452 largest 1.000000  outside [lo,hi]: 1
+  cosets kept   0 removed   1  smallest 0.0000 largest 0.957799  outside [lo,hi]: 1
+  cosets kept   0 removed   0  smallest 0.0658 largest 0.968812  outside [lo,hi]: 0
+  cosets kept   0 removed   0  smallest 0.0460 largest 0.962061  outside [lo,hi]: 0
+  cosets kept   0 removed   1  smallest 0.0000 largest 0.960528  outside [lo,hi]: 1
+n=1024 l=8 d=256 alpha=0.40 coherence=0.4844 formula=0.4286
+  MANOVA edges 0.0257 0.8743
+  cosets kept   0 removed   1  smallest 0.0000 largest 0.914714  outside [lo,hi]: 2
+  cosets kept   0 removed   1  smallest 0.0000 largest 0.916884  outside [lo,hi]: 4
+  cosets kept   0 removed   2  smallest -0.0000 largest 0.918042  outside [lo,hi]: 3
+  cosets kept   0 removed   5  smallest -0.0000 largest 0.881934  outside [lo,hi]: 5

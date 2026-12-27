@@ -1,0 +1,650 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,booktabs,pgfplots,tikz}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,array,longtable,placeins}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{hidelinks,pdftitle={Which tight frames have random subframes with the MANOVA spectrum},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\emergencystretch=1em
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\input{figdata.tex}
+\input{figdata2.tex}
+\tikzset{v/.style={circle,draw,inner sep=1.5pt,minimum size=15pt,font=\small},
+ e/.style={-{Stealth[length=5pt]},semithick},
+ t/.style={-{Stealth[length=5pt]},very thick},
+ s/.style={-{Stealth[length=5pt]},very thick,dashed},
+ g/.style={-{Stealth[length=5pt]},thin,dotted}}
+\pagestyle{plain}
+\usepackage{float}
+\raggedbottom
+\begin{document}
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title{Which tight frames have random subframes with the MANOVA spectrum}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\begin{abstract}
+Take a unit norm tight frame of $n$ vectors in $\C^d$ with $d/n\to\gamma\in(0,1)$, and keep each vector independently with a fixed probability. We prove that the spectrum of $\gamma$ times the frame operator of the kept vectors converges to Wachter's MANOVA law if and only if the average over $k$ of $\sum_{l\ne k}|\langle v_k,v_l\rangle|^4$ tends to zero. In particular it is enough that the coherence tends to zero, at any rate and with no structure assumed, and then the error in each moment is at most a constant times the coherence. When the average tends to zero, the traces of the powers also satisfy a central limit theorem whose covariance does not depend on the frame. More generally, a uniformly bounded Hermitian matrix $A$ is asymptotically free from a diagonal matrix whose entries are independent copies of a bounded real random variable that is not constant if and only if the diagonals of the powers of $A$ concentrate and the fourth powers of their other entries are negligible on average.
+\end{abstract}
+\subjclass[2020]{Primary 60B20; Secondary 46L54, 42C15, 05C70}
+\keywords{Tight frames, MANOVA law, asymptotic freeness, graph sums, quasirandomness}
+\date{26 December 2026}
+\maketitle
+\enlargethispage{4pt}
+
+\section{Introduction}\label{sec:intro}
+\phantomsection\label{n:v}Let $v_1,\dots,v_n$ be unit vectors in $\C^d$ that form a tight frame, $\sum_kv_kv_k^*=\frac nd I$, and put $\gamma=d/n$. \phantomsection\label{n:al}Keep each index independently with probability $\alpha\in(0,1)$: let $\xi_1,\dots,\xi_n$ be independent Bernoulli variables of mean $\alpha$, and let
+\[
+Y=\gamma\sum_{k=1}^n\xi_k\,v_kv_k^* .
+\]
+The nonzero eigenvalues of $Y$ are $\gamma$ times those of the Gram matrix of the kept vectors. \phantomsection\label{n:nu}Let $p,q$ be free projections with traces $\gamma,\alpha$ \cite{NS06}, and let $\nu_{\alpha,\gamma}$ be the distribution of $pqp$ in the algebra compressed by $p$, with its normalised trace. This is Wachter's law of multivariate analysis of variance (MANOVA) \cite{Wac80}, and it is the limit for frames chosen at random.
+
+Haikin, Zamir and Gavish \cite{HZG17} found that random subsets of many deterministic frames have this spectrum as well. Farrell \cite[Theorem~3.1]{Far11} proved it for Fourier matrices with random rows and random columns, and Magsino, Mixon and Parshall \cite[Theorem~1]{MMP21} for the Paley frames. Kunisky \cite[Theorem 1.9]{Kun23} proved it for all unit norm tight frames with coherence at most $n^{-1/2+o(1)}$, which includes the equiangular tight frames. For those, Haikin and Zamir \cite{HZ21} had extended the recursion of \cite{MMP21} and compared it with the MANOVA moments by symbolic computation. Which frames have the property has not been settled; see the introduction of \cite{Kun23} and the survey \cite{HGMZ21}. Our first theorem answers this for unit norm tight frames. \phantomsection\label{n:mu}Put
+\[
+\mu=\max_{k\ne l}|\langle v_k,v_l\rangle| ,\qquad \varepsilon=\frac1n\sum_{k\ne l}|\langle v_k,v_l\rangle|^4 .
+\]
+The number $\mu$ is the coherence. Tightness gives $\sum_{l\ne k}|\langle v_k,v_l\rangle|^2=\gamma^{-1}-1$, so $\varepsilon\le(\gamma^{-1}-1)\mu^2$.
+
+\begin{thm}\label{thm:main}
+Let $(v_k)$ run through a sequence of unit norm tight frames with $n\to\infty$ and $d/n\to\gamma\in(0,1)$, and let $\alpha\in(0,1)$.
+\begin{enumerate}
+\item The spectral distribution of $Y$ converges in probability to $\nu_{\alpha,\gamma}$ if and only if $\varepsilon\to0$. If the numbers $n$ are strictly increasing, the convergence is then almost sure.
+\item For every $r\ge1$ there is a constant $C_r$ such that, for every unit norm tight frame of any size,
+\[
+\Bigl|\frac1d\,\E\tr(Y-\alpha)^r-\int(\lambda-\alpha)^r\,d\nu_{\alpha,d/n}(\lambda)\Bigr|\le C_r\,\mu .
+\]
+\item For every unit norm tight frame,
+\begin{equation}\label{eq:four}
+\frac1d\,\E\tr(Y-\alpha)^4=\int(\lambda-\alpha)^4\,d\nu_{\alpha,d/n}(\lambda)+\alpha^2(1-\alpha)^2\Bigl(\frac dn\Bigr)^3\varepsilon .
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+No rate is asked of $\mu$ or of $\varepsilon$, and no group or design is behind the frame. A frame may contain some repeated vectors and still have the property, as long as they are few enough that $\varepsilon\to0$. The identity \eqref{eq:four} is a form of the Welch bound with erasures of Haikin, Zamir and Gavish \cite[Theorem~1]{HZG18}; it gives necessity at once, and the work is in sufficiency. The same sums give a central limit theorem for the traces (Theorem~\ref{thm:clt}).
+
+\phantomsection\label{n:G}Frames built from characters are a case in point. Let $G$ be a finite abelian group, $S$ a set of characters, and $v_k=|S|^{-1/2}(\chi(k))_{\chi\in S}$ for $k\in G$. Here $n=|G|$, $d=|S|$, and a direct computation gives $\varepsilon=|G|\,\mathsf E(S)/|S|^4-1$, where $\mathsf E(S)$ is the additive energy, the number of solutions of $\chi_1\chi_2=\chi_3\chi_4$ in $S$.
+
+\begin{cor}\label{cor:energy}
+Let $|S|/|G|\to\gamma\in(0,1)$. Random subframes of the harmonic frames of $S$ have the MANOVA spectrum in the limit if and only if $\mathsf E(S)=(1+o(1))\,|S|^4/|G|$.
+\end{cor}
+
+Since $\mathsf E(S)\ge|S|^4/|G|$ for every $S$, the condition says that the energy is asymptotically as small as it can be. This is one of the equivalent forms of quasirandomness of a subset of a group \cite{CG92}. No assumption on the order of $G$ is made. Equivalently, the coherence $\mu=\max_{m\ne0}|\sum_{s\in S}\chi_s(m)|/|S|$ tends to zero, because a harmonic frame has $\mu^4\le\varepsilon\le(n/d-1)\mu^2$: the inner product $\langle v_k,v_l\rangle$ depends only on $k-l$, so one row of the sum in $\varepsilon$ contains the largest one.
+
+The second theorem concerns a general matrix. \phantomsection\label{n:tau}Write $\tau_n=\frac1n\tr$. Let $A=A_n$ be Hermitian $n\times n$ matrices with $\sup_n\|A_n\|<\infty$ such that $\tau_n(A_n^k)$ converges for every $k$. Let $\zeta_1,\zeta_2,\dots$ be independent copies of a bounded real random variable that is not constant, and $D=D_n=\operatorname{diag}(\zeta_1,\dots,\zeta_n)$. We call $A$ and $D$ \emph{asymptotically free} if the joint moments $\E\tau_n$ of words in $A$ and $D$ converge to those of free variables.
+
+\begin{thm}\label{thm:free}
+$A$ and $D$ are asymptotically free if and only if for every $k\ge1$
+\begin{equation}\label{eq:ab}
+\frac1n\sum_{i}\bigl|A^k(i,i)-\tau_n(A^k)\bigr|^2\to0\qquad\text{and}\qquad\frac1n\sum_{i\ne j}\bigl|A^k(i,j)\bigr|^4\to0 .
+\end{equation}
+\end{thm}
+
+The first condition asks that the diagonals of the powers be nearly constant, the second that their other entries have no large part. Conjugation by a Haar unitary produces both, and so do flat eigenvectors with eigenvalues placed at random (Section~\ref{sec:ex}). Freeness of random matrices from diagonal ones has been studied through permutation invariance, where one obtains freeness over the diagonal \cite{Mal20,ACDGM21}, and through conjugation by random signs or permutations of flat unitaries \cite{AF14}; freeness from a subalgebra is described by operator valued cumulants \cite{NSS02}. Desgroseilliers, L\'ev\^eque and Male~\cite{DLM15} gave moment criteria of orders two and four which rule out asymptotic freeness between a diagonal matrix with independent identically distributed entries and the conjugate of a deterministic diagonal matrix by the Fourier matrix, and showed with the second that freeness fails when the deterministic matrix is the indicator of the first half of the indices. When the two matrices are traffic independent, a criterion of Male \cite[Proposition~2.16]{Mal20} shows that a matrix whose diagonals do not concentrate is not asymptotically free from a nontrivial diagonal one, which is the necessity of the first condition. C\'ebron, Dahlqvist and Male \cite[Proposition~5.5]{CDM24} characterise the unitarily invariant traffic distributions as those carried by cacti; the proof below shows that under \eqref{eq:ab} the graph sums that enter the moments have the same limits as for a unitarily rotated copy of $A$. Matrices with delocalised entries and random signs or permutations also behave like rotationally invariant ones in regression and in approximate message passing \cite{DSL24,WZF24}; the conditions there are entrywise, with a polynomial rate in $n$ in \cite{DSL24}, while \eqref{eq:ab} asks for two averages and no rate. We have not found the criterion \eqref{eq:ab} in this literature.
+
+\subsection*{The method} The moments are sums, over the vertices of an Eulerian graph, of products of matrix entries, one for each edge. Sharp bounds on such sums in terms of operator norms are due to Mingo and Speicher \cite[Theorem~6]{MS12}; here one needs the limit and not only a bound. Two facts give it. If the graph has no cut consisting of two edges, then by the theorem of Nash-Williams and Tutte it keeps two disjoint spanning trees after any two edges are removed. One tree controls the left variable and one the right, and every other edge is free to be made small, either in its largest entry or in the average of its fourth powers. If the graph has a cut of two edges, one side of the cut is a smaller sum of the same kind, which acts as a single edge. No solutions of linear equations are counted, and nothing about the frame is used beyond $P^2=P$, its diagonal and $\varepsilon$.
+
+Section~\ref{sec:sums} has the lemmas on graph sums and Section~\ref{sec:ind} the reduction. Theorem~\ref{thm:main} is proved in Section~\ref{sec:frames}, which ends with frames whose extreme eigenvalues do not converge, and Theorem~\ref{thm:free} in Section~\ref{sec:gen}. Section~\ref{sec:ex} shows computations and Section~\ref{sec:open} lists open problems.
+
+\section{Sums over graphs}\label{sec:sums}
+\phantomsection\label{n:H}Let $H$ be a finite directed multigraph, loops allowed, with vertex set $V$ and edge set $E$, and give each edge $e$, from $t(e)$ to $h(e)$, an $n\times n$ matrix $M_e$. For a map $k\colon V\to\{1,\dots,n\}$ write $w_F(k)=\prod_{e\in F}M_e(k_{t(e)},k_{h(e)})$ for $F\subset E$, and let
+\[
+S(H)=\sum_{k}w_E(k).
+\]
+\phantomsection\label{n:X}If an edge $f$, from $s$ to $t$, is marked, the \emph{open sum} is the matrix
+\[
+X(a,b)=\sum_{k\colon k_t=a,\;k_s=b}w_{E\setminus\{f\}}(k),
+\]
+so that $S(H)=\tr(M_fX)$. If $H$ is a directed cycle, $X$ is the product of the matrices on the path from $t$ to $s$. The graph is \emph{Eulerian} if every vertex has as many incoming as outgoing edges. In an Eulerian graph the edges joining a set of vertices to its complement are even in number, half in each direction.
+
+\phantomsection\label{n:tight}A connected Eulerian graph is \emph{tight} if it has no edge cut of two edges; every edge cut then has at least four. \phantomsection\label{n:adm}A matrix is \emph{admissible} if each of its rows and columns has Euclidean norm at most one. A matrix of operator norm at most one is admissible, and then so are the matrix of the absolute values of its entries, its diagonal part and its off-diagonal part. The entries of an admissible matrix are at most one in absolute value.
+
+Figure~\ref{fig:graphs} shows one graph of each kind.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1]
+\begin{scope}
+\node[v] (a) at (0,0) {$a$}; \node[v] (b) at (2.2,0) {$b$};
+\draw[e] (a) to[bend left=55] (b); \draw[e] (b) to[bend left=20] (a);
+\draw[e] (a) to[bend left=20] (b); \draw[e] (b) to[bend left=55] (a);
+\node at (1.1,-1.5) {$\{13\}\{24\}$: tight};
+\end{scope}
+\begin{scope}[xshift=5.4cm]
+\node[v] (a) at (0,0) {$a$}; \node[v] (b) at (2.2,0) {$b$};
+\draw[e] (a) to[loop left] (a); \draw[e] (a) to[bend left=30] (b);
+\draw[e] (b) to[loop right] (b); \draw[e] (b) to[bend left=30] (a);
+\node at (1.1,-1.5) {$\{12\}\{34\}$: a cut of two edges};
+\end{scope}
+\end{tikzpicture}
+\caption{Two of the graphs $H_\pi$ with four edges. The vertices are the blocks of a partition $\pi$ of four positions and there is an edge from the block of $i$ to the block of $i+1$.}\label{fig:graphs}
+\end{figure}
+
+\begin{lem}\label{lem:tree}
+Let $T$ be a spanning tree of the vertex set whose edges carry admissible matrices, let $x\in V$ and $u\in\C^n$. Then $\sum_k|u(k_x)|^2\,|w_T(k)|^2\le\|u\|^2$.
+\end{lem}
+\begin{proof}
+Take a leaf of $T$ other than $x$. The sum over its index is the squared norm of a row or a column, at most one. Remove the leaf and repeat.
+\end{proof}
+
+\begin{lem}\label{lem:trees}
+If $H$ is tight and $e,e'$ are edges, then $H$ with $e$ and $e'$ removed has two spanning trees with no common edge.
+\end{lem}
+\begin{proof}
+By the theorem of Nash-Williams \cite{NW61} and Tutte \cite{Tut61}, a graph has two edge-disjoint spanning trees if for every partition of its vertices into $m$ classes at least $2(m-1)$ edges join different classes. In $H$ each class of a partition with $m\ge2$ classes is left by at least four edges, so at least $2m$ edges join different classes. After two edges are removed at least $2m-2$ remain.
+\end{proof}
+
+Figure~\ref{fig:trees} gives an example.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\node[v] (a) at (0,0) {}; \node[v] (b) at (3,0) {}; \node[v] (c) at (1.5,2.1) {};
+\draw[g] (a) to[bend left=14] node[pos=.5,above=1pt] {$e$} (b);
+\draw[g] (b) to[bend left=14] node[pos=.5,left] {$e'$} (c);
+\draw[t] (a) to[bend right=14] (b);
+\draw[t] (b) to[bend right=14] (c);
+\draw[s] (c) to[bend left=14] (a);
+\draw[s] (c) to[bend right=14] (a);
+\end{tikzpicture}
+\caption{A tight graph, a triangle with every side doubled. With the two dotted edges removed, one dashed and one thick edge form a spanning tree, and the other dashed and thick edge form a second one (Lemma~\ref{lem:trees}).}\label{fig:trees}
+\end{figure}
+
+\begin{lem}\label{lem:open}
+Let $H$ be tight with a marked edge $f$, and let the other edges carry admissible matrices. Then $\|X\|\le1$, also if every $M_e$ is replaced by the matrix of the absolute values of its entries.
+\end{lem}
+\begin{proof}
+Lemma~\ref{lem:trees} gives two disjoint spanning trees $T_1,T_2$ of $H$ without $f$. The factors outside $T_1\cup T_2$ are at most one, so for vectors $u,w$
+\[
+|\langle u,Xw\rangle|\le\sum_k|u(k_t)\,w(k_s)\,w_{T_1}(k)\,w_{T_2}(k)| .
+\]
+Apply the Cauchy--Schwarz inequality and Lemma~\ref{lem:tree} to each factor.
+\end{proof}
+
+\begin{lem}\label{lem:small}
+Let $H$ be tight, $e_1$ an edge carrying an admissible matrix $O$, and let the other edges carry admissible matrices. Then $\sum_k|w_E(k)|$ is at most $n\max_{a,b}|O(a,b)|$, and also at most $n\bigl(\frac1n\sum_{a,b}|O(a,b)|^4\bigr)^{1/4}$.
+\end{lem}
+\begin{proof}
+Take disjoint spanning trees $T_1,T_2$ of $H$ without $e_1$, and let $x,y$ be the ends of $e_1$. The first bound follows as in Lemma~\ref{lem:open}, with $\sum_k|w_{T_j}(k)|^2\le n$. For the second, the Cauchy--Schwarz inequality with the weight $|O(k_x,k_y)|$ gives
+\[
+\sum_k|w_E(k)|\le\prod_{j=1,2}\Bigl(\sum_k|O(k_x,k_y)|\,|w_{T_j}(k)|^2\Bigr)^{1/2}.
+\]
+In the factor for $T_j$, sum out the vertices off the path of $T_j$ from $x$ to $y$, leaf by leaf as in Lemma~\ref{lem:tree}. What is left is at most $\sum_{a,b}|O(a,b)|\,K(a,b)$, where $K$ is the product along the path of the matrices of squared absolute values, transposed where the edge points backwards. The row and column sums of $K$ are at most one. Hence $K(a,b)\le1$ and $\sum_{a,b}K(a,b)^{4/3}\le\sum_{a,b}K(a,b)\le n$, and H\"older's inequality ends the proof. If $e_1$ is a loop, $K$ is the identity.
+\end{proof}
+
+\section{The reduction}\label{sec:ind}
+\phantomsection\label{n:two}For a matrix $F$ put $\|F\|_2^2=\tau_n(F^*F)$. We say that a sequence of Hermitian matrices $A=A_n$ with bounded norms is \emph{regular} if \eqref{eq:ab} holds for every $k$. \phantomsection\label{n:E}A \emph{weight} along such a sequence is a matrix $M=p(A)+R$ with $\|M\|\le1$, where $p$ is a polynomial (which may depend on $n$, with bounded degree and coefficients) and $\|R\|_2\to0$.
+
+\phantomsection\label{n:Phi}\begin{prop}\label{prop:main}
+Let $A$ be regular, let $H$ be a connected Eulerian graph with a marked edge $f$, and let the other edges carry weights $p_e(A)+R_e$. Then $\|X\|\le1$ and
+\[
+X=\Phi(A)+F,\qquad\|F\|_2\to0,
+\]
+where $\Phi$ is a polynomial given by a rule that depends only on $H$ and $f$, applied to the polynomials $p_e$ and the numbers $\tau_n(A^j)$.
+\end{prop}
+
+\begin{proof}
+Induction on the number of edges. There are three cases; the first two are drawn in Figures~\ref{fig:case1} and~\ref{fig:case2}.
+
+\emph{Case 1: there is a cut of two edges not containing $f$.} Let $U$ be the side containing the ends of $f$ and $W$ the other. One edge, $p$, goes from $u_1\in U$ to $w_1\in W$ and the other, $q$, from $w_2\in W$ to $u_2\in U$. Both sides are connected, since otherwise some component would be joined to the rest by a single edge or the cut would have four. Let $Z$ be the graph on $W$ together with a new marked edge from $w_2$ to $w_1$, and $H'$ the graph on $U$ together with a new edge from $u_1$ to $u_2$ carrying $M=M_pX_ZM_q$. Both are connected, Eulerian, and have fewer edges than $H$, and $X$ is the open sum of $H'$ for $f$. By induction $\|X_Z\|\le1$ and $X_Z=\Phi_Z(A)+F_Z$. Hence $\|M\|\le1$, and since $\|BC\|_2\le\|B\|\,\|C\|_2$ and $\|BC\|_2\le\|B\|_2\|C\|$,
+\[
+M=(p_p\,\Phi_Z\,p_q)(A)+R,\qquad\|R\|_2\to0 .
+\]
+So $M$ is a weight, and the claim for $H'$ is the claim for $H$.
+
+\emph{Case 2: there is no such cut, but some edge $q$ forms a cut with $f$.} Let $V_1$ be the side containing $s$ and $V_2$ the side containing $t$; then $q$ goes from $u_2\in V_2$ to $u_1\in V_1$. Let $Z_1$ be the graph on $V_1$ with a new marked edge from $s$ to $u_1$, and $Z_2$ the graph on $V_2$ with a new marked edge from $u_2$ to $t$. Splitting the sum at the edge $q$ gives $X=X_{Z_2}M_qX_{Z_1}$, and induction applies to $Z_1$ and $Z_2$.
+
+\emph{Case 3: $H$ is tight.} Lemma~\ref{lem:open} gives $\|X\|\le1$. Write $M_e=D_e+O_e$, diagonal and off-diagonal parts, list the edges other than $f$ as $e_1,\dots,e_m$, and expand, entry by entry,
+\begin{equation}\label{eq:tel}
+\prod_{e\ne f}M_e=\prod_{e\ne f}D_e+\sum_{j=1}^m\Bigl(\prod_{i<j}D_{e_i}\Bigr)O_{e_j}\Bigl(\prod_{i>j}M_{e_i}\Bigr).
+\end{equation}
+The first term forces all the $k_v$ to be equal, because $H$ without $f$ is connected. Its contribution to $X$ is the diagonal matrix with entries $\prod_{e\ne f}M_e(a,a)$. Put $y=\prod_{e\ne f}\tau_n(p_e(A))$. By the first condition in \eqref{eq:ab} and $\|R_e\|_2\to0$, this matrix is $yI$ plus an error that tends to zero in $\|\cdot\|_2$.
+
+It remains to show that the contribution $Y_j$ of the $j$th term of the sum tends to zero in $\|\cdot\|_2$. Let $Z$ be the open sum with $|M_e|$ on every edge, and $Z_j$ the same with $|O_{e_j}|$ on $e_j$. Then $|Y_j(a,b)|\le Z_j(a,b)\le Z(a,b)$ and $\|Z\|\le1$ by Lemma~\ref{lem:open}, so the matrix $|Y_j|$ is admissible. Now
+\[
+\sum_{a,b}|Y_j(a,b)|^2\le\sum_{a,b}|Y_j(a,b)|\,Z_j(a,b),
+\]
+and the right side is a closed sum of absolute values over $H$, with $|Y_j|$ (transposed) on $f$ and $|O_{e_j}|$ on $e_j$. By the second bound of Lemma~\ref{lem:small},
+\begin{equation}\label{eq:hs}
+\|Y_j\|_2^2\le\Bigl(\frac1n\sum_{a,b}|O_{e_j}(a,b)|^4\Bigr)^{1/4}.
+\end{equation}
+Now $O_{e_j}(a,b)=p(A)(a,b)+R(a,b)$ for $a\ne b$, with $p=p_{e_j}$, $R=R_{e_j}$. The second condition in \eqref{eq:ab} passes from the powers of $A$ to $p(A)$, and $\frac1n\sum|R(a,b)|^4\le\max|R(a,b)|^2\,\|R\|_2^2$ with $|R(a,b)|$ bounded. So the right side of \eqref{eq:hs} tends to zero, and $X=yI+F$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+\draw[rounded corners] (-.5,-.8) rectangle (1.3,.8); \node at (.4,.55) {\small $U$};
+\draw[rounded corners] (2.5,-.8) rectangle (4.3,.8); \node at (3.4,.55) {\small $W$};
+\node[v] (u1) at (.9,.3) {}; \node[v] (u2) at (.9,-.35) {};
+\node[v] (w1) at (2.9,.3) {}; \node[v] (w2) at (2.9,-.35) {};
+\draw[e] (u1) -- node[above] {$p$} (w1); \draw[e] (w2) -- node[below] {$q$} (u2);
+\end{scope}
+\node at (5.1,0) {$\longrightarrow$};
+\begin{scope}[xshift=6.3cm]
+\draw[rounded corners] (-.5,-.8) rectangle (1.3,.8); \node at (.4,.55) {\small $U$};
+\node[v] (u1) at (.9,.3) {}; \node[v] (u2) at (.9,-.35) {};
+\draw[t] (u1) to[out=0,in=0,looseness=2.6] node[right] {$M_pX_ZM_q$} (u2);
+\end{scope}
+\end{tikzpicture}
+\caption{Case 1. The side $W$ of a cut of two edges is summed first and becomes one edge.}\label{fig:case1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\draw[rounded corners] (-.5,-.8) rectangle (1.5,.8); \node at (0,.55) {\small $V_1$};
+\draw[rounded corners] (3,-.8) rectangle (5,.8); \node at (4.5,.55) {\small $V_2$};
+\node[v] (s) at (1,.35) {$s$}; \node[v] (u1) at (1,-.35) {};
+\node[v] (t) at (3.5,.35) {$t$}; \node[v] (u2) at (3.5,-.35) {};
+\draw[t] (s) -- node[above] {$f$} (t); \draw[e] (u2) -- node[below] {$q$} (u1);
+\end{tikzpicture}
+\caption{Case 2. The open sum is the product $X_{Z_2}M_qX_{Z_1}$ of the open sums of the two sides with the matrix on $q$.}\label{fig:case2}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:frames}
+\phantomsection\label{n:P}Let $P(k,l)=\gamma\langle v_k,v_l\rangle$, the inner product linear in the second argument. Tightness says that $P$ is an orthogonal projection of rank $d$, and unit norm says that $P(k,k)=\gamma$. With $\Xi=\operatorname{diag}(\xi_1,\dots,\xi_n)$ the matrix $Y-\alpha$ on $\C^d$ is unitarily equivalent to $P(\Xi-\alpha)P$ on the range of $P$, so
+\[
+\tr(Y-\alpha)^r=\sum_{k\in\{1..n\}^r}\prod_{i\in\mathbb Z/r}(\xi_{k_i}-\alpha)\,P(k_i,k_{i+1}).
+\]
+\phantomsection\label{n:pi}For a partition $\pi$ of $\mathbb Z/r$ let $\kappa_\pi$ be the product over its blocks $B$ of the cumulants $\kappa_{|B|}$ of $\xi_1-\alpha$. The moment--cumulant formula and independence give $\E\prod_i(\xi_{k_i}-\alpha)=\sum_\pi\kappa_\pi\,1[k$ constant on the blocks of $\pi]$, and $\kappa_1=0$. Hence
+\begin{equation}\label{eq:exp}
+\E\tr(Y-\alpha)^r=\sum_{\pi\ \text{without singletons}}\kappa_\pi\,S(H_\pi),
+\end{equation}
+where $H_\pi$ has the blocks as vertices and an edge from the block of $i$ to the block of $i+1$ for each $i$, every edge carrying $P$. The graph $H_\pi$ is connected and Eulerian.
+
+\begin{proof}[Proof of \eqref{eq:four}]
+The partitions of four positions without singletons are $\{1234\}$, $\{12\}\{34\}$, $\{14\}\{23\}$ and $\{13\}\{24\}$. The first three give $n\gamma^4$, $n\gamma^3$ and $n\gamma^3$ for every unit norm tight frame, since only $P^2=P$ and the constant diagonal enter. The last gives $\sum_{a,b}|P(a,b)|^4=n\gamma^4(1+\varepsilon)$. With $\sigma^2=\alpha(1-\alpha)$, $\kappa_2=\sigma^2$ and $\kappa_4=\sigma^2(1-6\sigma^2)$, division by $d$ gives
+\[
+\kappa_4\gamma^3+\sigma^4\bigl(2\gamma^2+\gamma^3\bigr)+\sigma^4\gamma^3\varepsilon .
+\]
+The first two terms are the fourth moment of $\nu_{\alpha,\gamma}$ about $\alpha$: in \eqref{eq:lim} below the four exponents are $h_\pi-1=3,2,2,3$.
+\end{proof}
+
+\phantomsection\label{n:h}In a connected Eulerian graph call two edges \emph{in series} if they are equal or form a cut. This is an equivalence relation \cite[Chapter~3]{Die17}; let $h_\pi$ be the number of classes of edges of $H_\pi$.
+
+\begin{lem}\label{lem:S}
+For every $\pi$ as in \eqref{eq:exp}, $S(H_\pi)/d=(d/n)^{h_\pi-1}+O(\mu)$, where the implied constant depends only on $\pi$. If $\varepsilon\to0$ along a sequence, then $S(H_\pi)/d-(d/n)^{h_\pi-1}\to0$.
+\end{lem}
+\begin{proof}
+For the second statement, $P$ is regular: all its powers equal $P$, its diagonal is constant, and $\frac1n\sum_{a\ne b}|P(a,b)|^4=\gamma^4\varepsilon$. Mark any edge $f$. Proposition~\ref{prop:main} gives $S(H_\pi)=\tr(PX)$ with $X=\Phi(P)+F$. Here $\Phi(P)$ is a multiple of $I$ or of $P$, and the rule of the proof shows that the multiple is a power of $\gamma$: in Case~3 it is $\prod_{e\ne f}\tau_n(p_e(P))$ with $\tau_n(P)=\gamma$, Cases~1 and~2 multiply such numbers, and $P\,\Phi_Z(P)\,P$ is that multiple times $P$. So $\tr(P\Phi(P))$ is a power of $d/n$ times $d$, and $|\tr(PF)|\le\sqrt{d\,n}\,\|F\|_2$.
+
+To find the power, give the edges factors $c_e$. The rule returns $S(H)/d$, up to the error, as $\prod_ec_e$ times $(d/n)^{h(H)-1}$, where $h(H)$ is the number of series classes. For a tight graph every class is one edge and Case~3 gives the exponent $|E|-1$. In Case~1 the classes of $H$ are those of $H'$ and of $Z$, the class of the new edge of $H'$ and that of the new edge of $Z$ being joined into one, so $h(H)=h(H')+h(Z)-1$; the new edge of $H'$ carries the factor $c_pc_q$ times that of $Z$, and the exponents add. In Case~2, likewise, $h(H)=h(Z_1)+h(Z_2)-1$ and the exponents of $Z_1$ and $Z_2$ add.
+
+For the first statement the same induction is run with weights $c P+R$, $|c|\le1$, and the operator norm, showing that $\|F\|\le C(H)\,(\mu+\max_e\|R_e\|)$. In Case~1 the new weight is $cP+R$ with $c$ a product of numbers of modulus at most one and $\|R\|$ bounded by the errors of its three factors. Case~2 is the same. In Case~3 the diagonal term is $yI$ up to $\sum_e\max_a|R_e(a,a)|$, and each $Y_j$ satisfies $\|Y_j\|\le\max_{a,b}|O_{e_j}(a,b)|\le\mu+\|R_{e_j}\|$: repeat the proof of Lemma~\ref{lem:open} with two disjoint trees of $H$ without $f$ and $e_j$. Finally $|\tr(PF)|\le d\,\|F\|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:exp} and Lemma~\ref{lem:S},
+\begin{equation}\label{eq:lim}
+\frac1d\E\tr(Y-\alpha)^r=m_r(d/n)+O(\mu),\qquad m_r(x)=\sum_\pi\kappa_\pi\,x^{h_\pi-1},
+\end{equation}
+and the left side is $m_r(d/n)+o(1)$ if $\varepsilon\to0$. The polynomial $m_r$ does not depend on the frame. To identify it, take $P'=UP_0U^*$ with $P_0$ a fixed projection of rank $d$ and $U$ Haar unitary, $d/n\to x$. With probability tending to one $P'$ satisfies \eqref{eq:ab} up to errors that tend to zero, and Proposition~\ref{prop:main} gives the same limits $x^{h_\pi-1}$ for $S(H_\pi)/d$. These quantities are bounded, so their expectations converge too. On the other hand $P'$ and $\Xi$ are asymptotically free \cite{Voi91}. Hence $m_r(x)$ is the $r$th moment of $\nu_{\alpha,x}$ about $\alpha$, for every $x\in(0,1)$. This proves part (2), and with it the identity used for part (3).
+
+Sufficiency in part (1): the moments of the spectral distribution of $Y$ have the right limits in expectation, the spectra lie in $[0,1]$, and changing one $\xi_k$ changes $Y$ by a matrix of rank one, so that its distribution function moves by at most $1/d$ everywhere. McDiarmid's inequality \cite{McD89} gives
+\[
+\mathbb P\bigl(|F_Y(\lambda)-\E F_Y(\lambda)|>\delta\bigr)\le2e^{-2\delta^2d^2/n}
+\]
+for the distribution function $F_Y$, which proves convergence in probability, and almost surely along strictly increasing $n$. Necessity: if the spectral distributions converge to $\nu_{\alpha,\gamma}$ in probability, then the fourth moments converge, and \eqref{eq:four} forces $\varepsilon\to0$.
+\end{proof}
+
+\begin{rem}\label{rem:exact}
+The same limit holds if one keeps a uniformly random set of exactly $\lfloor\alpha n\rfloor$ vectors, since this set and the independent one can be coupled to differ in $o(n)$ places.
+\end{rem}
+
+\phantomsection\label{n:T}The traces themselves fluctuate on the scale $\sqrt n$, and in the limit these fluctuations do not depend on the frame either. Put $Q_r=\tr(Y-\alpha)^r$.
+
+\begin{thm}\label{thm:clt}
+Let $(v_k)$, $\alpha$ and $\gamma$ be as in Theorem~\ref{thm:main}, suppose that $\varepsilon\to0$, and let $R\ge1$. Then the vectors $n^{-1/2}(Q_1-\E Q_1,\dots,Q_R-\E Q_R)$ converge in distribution to a centred Gaussian vector with covariance
+\begin{equation}\label{eq:cov}
+\Gamma_{rs}=\sum_{\pi}\kappa_\pi\,\gamma^{h_\pi}.
+\end{equation}
+Here $\pi$ runs over the partitions without singletons of the positions of two cycles $\mathbb Z/r$ and $\mathbb Z/s$ that have a block meeting both, and $H_\pi$ is built from the two cycles as before.
+\end{thm}
+
+For example $\Gamma_{11}=\alpha(1-\alpha)\gamma^2$ and $\Gamma_{22}=\alpha(1-\alpha)(1-2\alpha)^2\gamma^4$. The independence of the $\xi_k$ matters here: if exactly $\lfloor\alpha n\rfloor$ vectors are kept then $Q_1$ is constant, so Remark~\ref{rem:exact} has no analogue for the fluctuations.
+
+\begin{proof}
+Write $\eta_k=\xi_k-\alpha$, so that $Q_r=\sum_{k\in\{1..n\}^r}\prod_{i\in\mathbb Z/r}\eta_{k_i}P(k_i,k_{i+1})$. Take exponents $r_1,\dots,r_J$ and let the positions be the disjoint union of the cycles $\mathbb Z/r_j$. The formula of Leonov and Shiryaev \cite{LS59} for cumulants of products and the independence of the $\eta_k$ show that the joint cumulant of $Q_{r_1},\dots,Q_{r_J}$ is $\sum_\pi\kappa_\pi S(H_\pi)$. The sum is over the partitions without singletons which, together with the cycles, connect all positions. Each $H_\pi$ is connected and Eulerian, so it has no cut edge. Since $\|P\|=1$, this gives $|S(H_\pi)|\le n$ \cite[Theorem~6]{MS12}. So every joint cumulant is $O(n)$, and those of order $J\ge3$ of the normalised vector are $O(n^{1-J/2})$.
+
+For $J=2$, the proof of Lemma~\ref{lem:S} uses nothing about $H_\pi$ beyond that it is connected and Eulerian. Hence $S(H_\pi)/n=(d/n)\,S(H_\pi)/d\to\gamma^{h_\pi}$. So all cumulants of the normalised vector converge to those of the Gaussian vector, which is determined by its moments.
+\end{proof}
+
+The bound on the cumulants of order three and more does not use $\varepsilon$. So for every sequence of unit norm tight frames, each limit point of the normalised vector is Gaussian.
+
+The convergence in Theorem~\ref{thm:main} says nothing about single eigenvalues. Coherence of order $1/\log n$ can leave some of them far from the support.
+
+\begin{prop}\label{prop:edges}
+Let $\alpha,\gamma\in(0,1)$. There are harmonic frames on $G=(\mathbb Z/2)^t$, with $n=2^t$, $d/n\to\gamma$ and coherence $\mu=O(1/\log n)$, such that with probability tending to one both $1$ and $0$ are eigenvalues of $Y$. Hence the largest eigenvalue does not tend to the edge of the support of $\nu_{\alpha,\gamma}$ when $\alpha+\gamma<1$, and the smallest does not when $\alpha>\gamma$, although the spectrum converges to $\nu_{\alpha,\gamma}$ by Theorem~\ref{thm:main}.
+\end{prop}
+\begin{proof}
+Let $\alpha_0=\min(\alpha,1-\alpha)$ and let $\ell$ be the largest power of two with $\ell\le\log n/(2\log(1/\alpha_0))$. \phantomsection\label{n:L}Take a subgroup $L$ of $G$ of order $\ell$, and let $L^\perp$ be the $n/\ell$ characters that are trivial on $L$. Let $S$ consist of $L^\perp$ and $\lfloor\gamma n\rfloor-n/\ell$ further characters chosen uniformly at random outside $L^\perp$, and take the harmonic frame of $S$.
+
+For $x\ne0$ the sum of $\chi(x)$ over all characters vanishes. If $x\in L$, the sum over $L^\perp$ is $n/\ell$. If $x\notin L$, it is zero. Hoeffding's inequality for sampling without replacement \cite[Section 6]{Hoe63} then gives, with probability tending to one and for all $x\ne0$ at once,
+\[
+\sum_{\chi\in S}\chi(x)=\frac n\ell\cdot\frac{n-|S|}{n-n/\ell}\,1[x\in L]+O\bigl(\sqrt{n\log n}\bigr).
+\]
+So $\mu=(1-\gamma)/(\gamma(\ell-1))+O(\sqrt{\log n/n})$. Fix such an $S$.
+
+Let $P$ be the orthogonal projection of $\ell^2(G)$ onto the span of $S$, so that $P(k,l)=\gamma_n\langle v_k,v_l\rangle$ with $\gamma_n=|S|/n$, and let $\Xi$ be the diagonal matrix that selects the kept vectors. The indicator $1_C$ of a coset $C$ of $L$ is a combination of the characters in $L^\perp$, hence $P1_C=1_C$. If the whole coset is kept, then $\Xi P\Xi1_C=1_C$, and $Y$ has the eigenvalue $1$ because $Y$ and $\Xi P\Xi$ have the same nonzero eigenvalues. If the whole coset is removed, then $(I-\Xi)P(I-\Xi)1_C=1_C$, so the frame operator of the removed vectors, times $\gamma_n$, has the eigenvalue $1$. Since $Y$ is the identity minus this operator, $Y$ has the eigenvalue $0$.
+
+The $n/\ell$ cosets are disjoint. Each is kept entirely with probability $\alpha^\ell\ge\alpha_0^\ell\ge n^{-1/2}$, independently of the others, so the probability that none is kept is at most $(1-n^{-1/2})^{n/\ell}$, which tends to zero. The same holds for removal.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:free}}\label{sec:gen}
+\begin{proof}[Sufficiency]
+It is enough to show that $\E\tau_n\bigl(g_1(D)f_1(A)\cdots g_m(D)f_m(A)\bigr)\to0$ for polynomials $g_i,f_i$ with $\E g_i(\zeta_1)=0$ and $\tau_n(f_i(A))=0$ (the constant term of $f_i$ depending on $n$), and we may take $\|f_i(A)\|\le1$. As in \eqref{eq:exp},
+\[
+\E\tr\Bigl(\prod_{i=1}^mg_i(D)f_i(A)\Bigr)=\sum_\pi\kappa_\pi(g)\,S(H_\pi),
+\]
+where $\kappa_\pi(g)$ is the product over the blocks $B$ of the joint cumulants of $(g_i(\zeta_1))_{i\in B}$, singletons vanish, and the edge leaving position $i$ carries $f_i(A)$. Mark an edge and let $r$ be its polynomial. By Proposition~\ref{prop:main}, $S(H_\pi)/n=\tau_n(r(A)\Phi(A))+o(1)$. Since the moments of $A$ converge, this has a limit $L_\pi$ that depends only on $\pi$, the $f_i$ and the limit moments of $A$. Now let $U$ be Haar unitary. The matrices $UAU^*$ have the same moments, and they satisfy \eqref{eq:ab} with probability tending to one. So the same sums for $UAU^*$ tend to $L_\pi$ in probability, and they are bounded by Lemma~\ref{lem:open} and Proposition~\ref{prop:main}. By Voiculescu's theorem $UAU^*$ and $D$ are asymptotically free \cite{Voi91}, so $\sum_\pi\kappa_\pi(g)L_\pi=0$, which is what had to be shown.
+\end{proof}
+
+\begin{proof}[Necessity]
+Let $B=A^k-\tau_n(A^k)$ and $q=D-\E\zeta_1$, and let $\sigma_\zeta^2>0$ be the variance of $\zeta_1$. Freeness makes $\E\tau_n$ of alternating words in centred elements tend to zero. First,
+\[
+\E\tau_n(qBqB)=\sigma_\zeta^2\,\frac1n\sum_i|B(i,i)|^2,
+\]
+which gives the first condition in \eqref{eq:ab}. Second, expand $\E\tau_n((qB)^4)$ over the four partitions of four positions without singletons. The terms for $\{1234\}$, $\{12\}\{34\}$ and $\{14\}\{23\}$ contain diagonal entries of $B$; using $\sum_j|B(i,j)|^2\le\|B\|^2$ they are bounded by a constant times $\frac1n\sum_i|B(i,i)|$, which tends to zero by the first condition. The term for $\{13\}\{24\}$ is $\sigma_\zeta^4\,\frac1n\sum_{i,j}|B(i,j)|^4$. Hence it tends to zero, and $B(i,j)=A^k(i,j)$ for $i\ne j$.
+\end{proof}
+
+Changing one $\zeta_i$ changes a word in $A$ and $D$ by a matrix of bounded rank, so under \eqref{eq:ab} the traces also converge almost surely.
+
+\begin{cor}\label{cor:conv}
+Let $A_n$ be translation invariant on finite abelian groups $G_n$ of order $n$, $A_n(i,j)=a_n(i-j)$, with bounded norms and convergent moments. Then $A_n$ and $D_n$ are asymptotically free if and only if for every $k$ the sum $\sum_{x\ne0}|a_n^{*k}(x)|^4$ tends to zero, where $a_n^{*k}$ is the $k$-fold convolution.
+\end{cor}
+
+For a hopping operator of finite range the sum does not tend to zero: the hopping term and the random potential of the Anderson model are not asymptotically free. When $G=\mathbb Z/n$ and $A$ is the Fourier conjugate of the indicator of half an interval, this is in \cite[Section~II.A]{DLM15}.
+
+\section{Computations}\label{sec:ex}
+All figures use $\alpha=\frac12$ unless a caption says otherwise. The frames are: a random set of $n/4$ characters of $\mathbb Z/n$; the interval of the first $n/4$ characters; projections with constant diagonal obtained from random ones by plane rotations ($d=n/4$); a \emph{mostly good} frame, a random character frame joined with about $\sqrt n$ vectors in groups of four equal ones; groups of four equal vectors only; and the symmetric conference frames of Paley type ($d=n/2$). Figures~\ref{fig:mu} and~\ref{fig:eps} show $\mu$ and $\varepsilon$ for the six families, and Figure~\ref{fig:dist} the distance of the spectrum from the MANOVA law. Histograms for five of them are in Figures~\ref{fig:hflat}--\ref{fig:hint}. Figure~\ref{fig:S} tests Lemma~\ref{lem:S} on the exact sums, with two further families: two orthonormal bases in random relative position, and characters of $(\mathbb Z/2)^k$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\textwidth,height=5.6cm,xmode=log,ymode=log,xlabel={$n$},ylabel={coherence $\mu$},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[mark=*] coordinates {\murand};\addlegendentry{random set}
+\addplot+[mark=square*] coordinates {\muint};\addlegendentry{interval}
+\addplot+[mark=triangle*] coordinates {\muflat};\addlegendentry{rotated}
+\addplot+[mark=o] coordinates {\mugood};\addlegendentry{mostly good}
+\addplot+[mark=x] coordinates {\mublk};\addlegendentry{blocks}
+\addplot+[mark=diamond*] coordinates {\mupal};\addlegendentry{Paley}
+\end{axis}
+\end{tikzpicture}
+\caption{The coherence of the six families. The mostly good frames and the blocks have $\mu=1$, the intervals have $\mu$ near $0.90$.}\label{fig:mu}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\textwidth,height=5.6cm,xmode=log,ymode=log,xlabel={$n$},ylabel={$\varepsilon$},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[mark=*] coordinates {\epsrand};\addlegendentry{random set}
+\addplot+[mark=square*] coordinates {\epsint};\addlegendentry{interval}
+\addplot+[mark=triangle*] coordinates {\epsflat};\addlegendentry{rotated}
+\addplot+[mark=o] coordinates {\epsgood};\addlegendentry{mostly good}
+\addplot+[mark=x] coordinates {\epsblk};\addlegendentry{blocks}
+\addplot+[mark=diamond*] coordinates {\epspal};\addlegendentry{Paley}
+\end{axis}
+\end{tikzpicture}
+\caption{The average fourth coherence $\varepsilon$. It tends to zero for all families but the intervals and the blocks, including the mostly good frames, whose coherence is $1$.}\label{fig:eps}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\textwidth,height=5.6cm,xmode=log,ymode=log,xlabel={$n$},ylabel={distance to $\nu_{\alpha,d/n}$},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[mark=*] coordinates {\distrand};\addlegendentry{random set}
+\addplot+[mark=square*] coordinates {\distint};\addlegendentry{interval}
+\addplot+[mark=triangle*] coordinates {\distflat};\addlegendentry{rotated}
+\addplot+[mark=o] coordinates {\distgood};\addlegendentry{mostly good}
+\addplot+[mark=x] coordinates {\distblk};\addlegendentry{blocks}
+\addplot+[mark=diamond*] coordinates {\distpal};\addlegendentry{Paley}
+\end{axis}
+\end{tikzpicture}
+\caption{Largest difference between the distribution function of the spectrum of $Y$ and that of $\nu_{\alpha,d/n}$, averaged over twelve random subsets. The blocks stay near $0.2$. The intervals decrease slowly; by \eqref{eq:four} their fourth moment stays apart from that of $\nu_{\alpha,\gamma}$, by $\alpha^2(1-\alpha)^2\gamma^3\varepsilon\approx0.0016$.}\label{fig:dist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=5.6cm,xmode=log,ymode=log,xlabel={$\alpha^2(1-\alpha)^2(d/n)^3\varepsilon$},ylabel={computed excess}]
+\addplot+[mark=none,thin,domain=1e-5:0.05,samples=2] {x};
+\addplot+[only marks,mark=o,mark size=2.5pt] coordinates {\excesspts};
+\end{axis}
+\end{tikzpicture}
+\caption{The identity \eqref{eq:four} on the frames of Figures~\ref{fig:mu}--\ref{fig:dist}. The fourth moment $\frac1d\E\tr(Y-\alpha)^4$, computed from the entries of $P$ with no sampling, minus that of $\nu_{\alpha,d/n}$, against the right side. The line is the diagonal.}\label{fig:four}
+\end{figure}
+
+\newcommand{\histaxis}[3][]{%
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=4.1cm,xmin=0,xmax=1,ymin=0,xlabel={eigenvalue of $Y$},ylabel={density},#1]
+\addplot+[const plot,mark=none,thick] coordinates {#2};
+\addplot+[mark=none,thick,dashed] coordinates {#3};
+\end{axis}
+\end{tikzpicture}}
+
+\begin{figure}[H]
+\centering
+\histaxis{\histflat}{\curveflat}
+\caption{Rotated projections, $n=1024$, $d=256$, three random subsets (solid), and the MANOVA density (dashed).}\label{fig:hflat}
+\end{figure}
+\begin{figure}[H]
+\centering
+\histaxis[ymax=1.6]{\histpal}{\curvepal}
+\caption{Paley conference frame, $n=1022$, $d=511$, $\alpha=0.3$. Since $\alpha<d/n$, a proportion $1-\alpha n/d=0.4$ of the eigenvalues are zero. This atom is the first bar, cut off here at height $1.6$; the dashed line is the density of the rest.}\label{fig:hpal}
+\end{figure}
+\begin{figure}[H]
+\centering
+\histaxis[xmin=-0.02,xmax=1.02]{\histgood}{\curvegood}
+\caption{Mostly good frame, $n=1024$, $d=256$: the coherence is $1$ and the spectrum is close to the MANOVA law.}\label{fig:hgood}
+\end{figure}
+\begin{figure}[H]
+\centering
+\histaxis[xmin=-0.02,xmax=1.02]{\histblk}{\curveblk}
+\caption{Groups of four equal vectors, $n=1024$, $d=256$. Here $\varepsilon=3$ and the eigenvalues are the multiples of $\frac14$.}\label{fig:hblk}
+\end{figure}
+\begin{figure}[H]
+\centering
+\histaxis{\histint}{\curveint}
+\caption{The interval frame, $n=1024$, $d=256$.}\label{fig:hint}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.66\textwidth,height=5.6cm,xmode=log,ymode=log,xlabel={coherence $\mu$},ylabel={largest $|S(H_\pi)/d-y_\pi|$},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[only marks,mark=*] coordinates {(0.651,0.0204)(0.638,0.0119)(0.410,0.0056)};\addlegendentry{two bases}
+\addplot+[only marks,mark=square*] coordinates {(0.903,0.0168)(0.728,0.0082)(0.599,0.0042)};\addlegendentry{rotated}
+\addplot+[only marks,mark=triangle*] coordinates {(0.548,0.0071)(0.428,0.0038)(0.381,0.0027)};\addlegendentry{characters of $\mathbb Z/n$}
+\addplot+[only marks,mark=diamond*] coordinates {(0.750,0.0146)(0.500,0.0066)(0.438,0.0033)};\addlegendentry{characters of $(\mathbb Z/2)^k$}
+\end{axis}
+\end{tikzpicture}
+\caption{The sums $S(H_\pi)$ computed exactly for every partition without singletons of up to six positions, $n$ from $24$ to $128$, compared with the limit $y_\pi=(d/n)^{h_\pi-1}$ of Lemma~\ref{lem:S}. In all of these the differences are below $0.04\,\mu$.}\label{fig:S}
+\end{figure}
+
+For Proposition~\ref{prop:edges} we took $G=(\mathbb Z/2)^{10}$, $d=307$ and a subgroup $L$ of order $\ell=4$ or $8$. Figure~\ref{fig:ehist} shows the spectrum for $\ell=4$, and Figure~\ref{fig:cosets} counts the eigenvalues $1$ and $0$ against the cosets of $L$ that were kept or removed entirely.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=4.6cm,xmin=-0.02,xmax=1.02,ymin=0,xlabel={eigenvalue of $Y$},ylabel={density}]
+\addplot+[const plot,mark=none,thick] coordinates {\edgehist};
+\addplot+[mark=none,thick,dashed] coordinates {\edgecurve};
+\end{axis}
+\end{tikzpicture}
+\caption{The frame of Proposition~\ref{prop:edges} with $\ell=4$, eight random subsets (solid), and the MANOVA density (dashed). The bars at $0$ and $1$ lie outside the support.}\label{fig:ehist}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=5.6cm,xlabel={cosets kept (or removed) entirely},ylabel={multiplicity of $1$ (or $0$)},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[mark=none,thin,domain=0:30,samples=2,forget plot] {x};
+\addplot+[only marks,mark=o,mark size=2.5pt] coordinates {\onepts};\addlegendentry{kept, $1$}
+\addplot+[only marks,mark=x,mark size=2.5pt] coordinates {\zeropts};\addlegendentry{removed, $0$}
+\end{axis}
+\end{tikzpicture}
+\caption{Forty-eight random subsets, $\ell=4,8$ and $\alpha=0.4,0.5,0.6$. The proof gives at least one eigenvalue $1$ for each coset kept entirely and at least one eigenvalue $0$ for each coset removed entirely. In all of these subsets equality holds. The line is the diagonal.}\label{fig:cosets}
+\end{figure}
+
+For Theorem~\ref{thm:clt}, we took a random set of $256$ characters of $\mathbb Z/1024$, where $\varepsilon=0.019$, and $\alpha=0.3$. Over $3000$ random subsets the covariances of $Q_1,\dots,Q_4$, divided by $n$, are within $8\%$ of $\Gamma_{rs}$. Figure~\ref{fig:cov} repeats this for two frames with $d=256$ and $n=1024$, the characters and the rotated projections, Figure~\ref{fig:clthist} shows the distribution of $Q_2$, and Figure~\ref{fig:gamma} varies $\alpha$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=5.6cm,xmode=log,ymode=log,xlabel={$|\Gamma_{rs}|$},ylabel={observed $|$covariance$|/n$},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[mark=none,thin,domain=1e-5:2e-2,samples=2,forget plot] {x};
+\addplot+[only marks,mark=o,mark size=2.5pt] coordinates {\covchars};\addlegendentry{characters}
+\addplot+[only marks,mark=x,mark size=2.5pt] coordinates {\covrot};\addlegendentry{rotated}
+\end{axis}
+\end{tikzpicture}
+\caption{The ten covariances of $Q_1,\dots,Q_4$ at $\alpha=0.3$, each frame with $3000$ random subsets, against \eqref{eq:cov}. The line is the diagonal.}\label{fig:cov}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\textwidth,height=5.2cm,xmin=-4,xmax=4,ymin=0,xlabel={$(Q_2-\mathrm{mean})/\sqrt{n\Gamma_{22}}$},ylabel={density},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[const plot,mark=none,thick] coordinates {\cltchars};\addlegendentry{characters}
+\addplot+[const plot,mark=none,thick,dotted] coordinates {\cltrot};\addlegendentry{rotated}
+\addplot+[mark=none,thick,dashed,domain=-4:4,samples=121] {exp(-x^2/2)/sqrt(2*pi)};\addlegendentry{normal}
+\end{axis}
+\end{tikzpicture}
+\caption{The same samples. The variance used for the scaling is the predicted one, not the observed one.}\label{fig:clthist}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\textwidth,height=5.6cm,ymode=log,xmin=0,xmax=1,xlabel={$\alpha$},ylabel={$\Gamma_{rs}$},legend style={draw=none,fill=none,font=\footnotesize,at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot+[mark=none,thick] coordinates {\curveaa};\addlegendentry{$\Gamma_{11}$}
+\addplot+[only marks,mark=o] coordinates {\obsaa};\addlegendentry{observed}
+\addplot+[mark=none,thick,dashed] coordinates {\curveac};\addlegendentry{$\Gamma_{13}$}
+\addplot+[only marks,mark=square] coordinates {\obsac};\addlegendentry{observed}
+\addplot+[mark=none,thick,dotted] coordinates {\curvecc};\addlegendentry{$\Gamma_{33}$}
+\addplot+[only marks,mark=triangle] coordinates {\obscc};\addlegendentry{observed}
+\end{axis}
+\end{tikzpicture}
+\caption{The limit covariances as functions of $\alpha$ for $d/n=\frac14$, and the values from $1000$ random subsets of the character frame at seven values of $\alpha$.}\label{fig:gamma}
+\end{figure}
+
+For Theorem~\ref{thm:free}, take $\lambda$ with a third of its entries equal to each of $-1,0,1$ in a random order, $\mathsf W$ the Walsh matrix of order $1024$ scaled to be orthogonal, and $A=\mathsf W\operatorname{diag}(\lambda)\mathsf W^*$. All powers of $A$ have constant diagonal and small other entries. Figure~\ref{fig:free} compares the spectrum of $\Xi A\Xi$ with those for a Haar rotation and for the diagonal matrix $\operatorname{diag}(\lambda)$ itself, which commutes with $\Xi$ and is far from free.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\textwidth,height=6cm,xmin=-1.02,xmax=1.02,ymin=0,ymax=1.1,xlabel={eigenvalue of $\Xi A\Xi$},ylabel={density},legend style={draw=none,fill=none,font=\footnotesize},legend pos=north west]
+\addplot+[const plot,mark=none,thick] coordinates {\freewalsh};\addlegendentry{Walsh}
+\addplot+[const plot,mark=none,thick,dashed] coordinates {\freehaar};\addlegendentry{Haar}
+\addplot+[const plot,mark=none,thick,dotted] coordinates {\freediagA};\addlegendentry{diagonal}
+\end{axis}
+\end{tikzpicture}
+\caption{$n=1024$. The Walsh and Haar histograms agree; the diagonal matrix has atoms at $-1$, $0$, $1$. The vertical axis is cut at $1.1$, below the peak at zero that all three have from the removed rows.}\label{fig:free}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item The error in Theorem~\ref{thm:main}(2) is linear in the coherence. Is it at most $C_r\,\varepsilon^{c}$ with $c>0$ independent of $r$? For $r=4$ the error is linear in $\varepsilon$. The proof loses a power at each cut, because the error of one side enters the other as part of a weight and \eqref{eq:hs} only takes a fourth root of its fourth powers.
+\item The extreme eigenvalues of $Y$ need not tend to the edges of $\nu_{\alpha,\gamma}$. Repeated vectors can leave the support, and by Proposition~\ref{prop:edges} the bound $\mu=O(1/\log n)$ does not suffice either. For random rows and columns of the Fourier matrix, Farrell \cite[Section~3]{Far11} conjectured convergence to the edges. A recent preprint of Jiang \cite{Jia26}, not yet refereed, states it for every unitary matrix with entries of modulus $n^{-1/2}$; the frame is then a random choice of rows. When the coherence is at most a small multiple of $1/\log n$, random subsets of size at most a small multiple of $n/\log n$ are known to be well conditioned \cite[Theorem~3.2]{CP09}, a theorem of Tropp \cite{Tro08}. Those bounds say nothing about a fixed fraction $\alpha$. Is $\mu=o(1/\log n)$ enough to keep every eigenvalue of every unit norm tight frame near the support of $\nu_{\alpha,\gamma}$? The induction is for $r$ fixed; we have not tracked how $C_r$ grows, so it gives nothing for $r$ of the order of $\log d$.
+\item Is $\frac1d\E\tr(Y-\alpha)^{2s}\ge\int(\lambda-\alpha)^{2s}\,d\nu_{\alpha,d/n}$ for every unit norm tight frame and every $s$? For $s=2$ it follows from \eqref{eq:four}; the general question goes back to \cite{HZG18}. Lemma~\ref{lem:S} gives the sums up to $O(\mu)$ and says nothing about the sign of the error.
+\item Do the conditions \eqref{eq:ab} remain sufficient when the entries of $D$ are a uniformly random rearrangement of a fixed bounded sequence with a limit distribution, and can the random choice be replaced by an explicit one for some natural matrices $A$? The expansion \eqref{eq:exp} uses independence.
+\item Theorem~\ref{thm:clt} treats the powers of $Y$. Does it extend to $\tr f(Y)$ for every continuously differentiable $f$? The proof bounds each cumulant with a constant that depends on the exponents, in a way we have not tracked, so approximating $f$ by polynomials does not close the argument.
+\end{enumerate}
+
+\FloatBarrier
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainPaper}\cite{MathBrainRepo}, which is developed with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Code and data availability}
+{\raggedright The data of the figures are produced by \texttt{figdata.py} and \texttt{figdata2.py}, the sums of Figure~\ref{fig:S} by \texttt{check.py}, and the numbers on Theorem~\ref{thm:clt} and Proposition~\ref{prop:edges} by \texttt{check\_clt.py} and \texttt{check\_edges.py}. The source files, these programs and the compiled paper are at
+\url{https://github.com/yspennstate/random-subframes-and-the-manova-law}. Math Brain, a shared record of claims and proofs, is at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Math Brain stored the claims and proofs which the agent searched and added to, and the Brain framework coordinated its work with other agents. The phenomenon was found and the question raised by Haikin, Zamir and Gavish~\cite{HZG17}. The free probability approach to it is that of Farrell~\cite{Far11} and Kunisky~\cite{Kun23}. The theorem on disjoint spanning trees is due to Nash-Williams~\cite{NW61} and Tutte~\cite{Tut61}, and bounds for sums over graphs of matrices go back to Mingo and Speicher~\cite{MS12}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{ACDGM21} B.~Au, G.~C\'ebron, A.~Dahlqvist, F.~Gabriel and C.~Male, Freeness over the diagonal for large random matrices, \emph{Ann. Probab.} \textbf{49} (2021), 157--179, \href{https://doi.org/10.1214/20-AOP1447}{doi:10.1214/20-AOP1447}.
+\bibitem{AF14} G.~W. Anderson and B.~Farrell, Asymptotically liberating sequences of random unitary matrices, \emph{Adv. Math.} \textbf{255} (2014), 381--413, \href{https://doi.org/10.1016/j.aim.2013.12.026}{doi:10.1016/j.aim.2013.12.026}.
+\bibitem{CDM24} G.~C\'ebron, A.~Dahlqvist and C.~Male, Traffic distributions and independence II: universal constructions for traffic spaces, \emph{Doc. Math.} \textbf{29} (2024), 39--114, \href{https://doi.org/10.4171/DM/946}{doi:10.4171/DM/946}. Proposition numbers refer to \href{https://arxiv.org/abs/1601.00168}{arXiv:1601.00168}.
+\bibitem{CG92} F.~R.~K. Chung and R.~L. Graham, Quasi-random subsets of $\mathbb Z_n$, \emph{J. Combin. Theory Ser. A} \textbf{61} (1992), 64--86, \href{https://doi.org/10.1016/0097-3165(92)90053-W}{doi:10.1016/0097-3165(92)90053-W}.
+\bibitem{CP09} E.~J. Cand\`es and Y.~Plan, Near-ideal model selection by $\ell_1$ minimization, \emph{Ann. Statist.} \textbf{37} (2009), no.~5A, 2145--2177, \href{https://doi.org/10.1214/08-AOS653}{doi:10.1214/08-AOS653}.
+\bibitem{DLM15} M.~Desgroseilliers, O.~L\'ev\^eque and C.~Male, Managing expectations: freeness and the Fourier matrix, in: \emph{Twelfth International Symposium on Wireless Communication Systems (ISWCS)}, 2015, \href{https://hal.science/hal-01529534}{hal-01529534}.
+\bibitem{Die17} R.~Diestel, \emph{Graph theory}, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, \href{https://doi.org/10.1007/978-3-662-53622-3}{doi:10.1007/978-3-662-53622-3}.
+\bibitem{DSL24} R.~Dudeja, S.~Sen and Y.~M. Lu, Spectral universality in regularized linear regression with nearly deterministic sensing matrices, \emph{IEEE Trans. Inform. Theory} \textbf{70} (2024), 7923--7951, \href{https://doi.org/10.1109/TIT.2024.3458953}{doi:10.1109/TIT.2024.3458953}.
+\bibitem{Far11} B.~Farrell, Limiting empirical singular value distribution of restrictions of discrete Fourier transform matrices, \emph{J. Fourier Anal. Appl.} \textbf{17} (2011), 733--753, \href{https://doi.org/10.1007/s00041-010-9156-z}{doi:10.1007/s00041-010-9156-z}. Theorem numbers refer to \href{https://arxiv.org/abs/1003.1021}{arXiv:1003.1021}.
+\bibitem{HGMZ21} M.~Haikin, M.~Gavish, D.~G. Mixon and R.~Zamir, Asymptotic frame theory for analog coding, \emph{Found. Trends Commun. Inf. Theory} \textbf{18} (2021), 526--645, \href{https://doi.org/10.1561/0100000125}{doi:10.1561/0100000125}, \href{https://arxiv.org/abs/2108.12618}{arXiv:2108.12618}.
+\bibitem{HZG17} M.~Haikin, R.~Zamir and M.~Gavish, Random subsets of structured deterministic frames have MANOVA spectra, \emph{Proc. Natl. Acad. Sci. USA} \textbf{114} (2017), E5024--E5033, \href{https://doi.org/10.1073/pnas.1700203114}{doi:10.1073/pnas.1700203114}.
+\bibitem{HZG18} M.~Haikin, R.~Zamir and M.~Gavish, Frame moments and Welch bound with erasures, in: \emph{2018 IEEE International Symposium on Information Theory (ISIT)}, 2018, \href{https://doi.org/10.1109/ISIT.2018.8437468}{doi:10.1109/ISIT.2018.8437468}, \href{https://arxiv.org/abs/1801.04548}{arXiv:1801.04548}.
+\bibitem{HZ21} M.~Haikin and R.~Zamir, Moments of subsets of general equiangular tight frames, 2021, \href{https://arxiv.org/abs/2107.00888}{arXiv:2107.00888}.
+\bibitem{Hoe63} W.~Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30, \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+\bibitem{Jia26} K.~Jiang, Spectral edges of random restrictions of flat unitary matrices, preprint, 2026. \url{https://github.com/LabmemJiang/farrell-fourier-minors}
+\bibitem{Kun23} D.~Kunisky, Generic MANOVA limit theorems for products of projections, 2023, \href{https://arxiv.org/abs/2301.09543}{arXiv:2301.09543}.
+\bibitem{LS59} V.~P. Leonov and A.~N. Shiryaev, On a method of calculation of semi-invariants, \emph{Theory Probab. Appl.} \textbf{4} (1959), 319--329, \href{https://doi.org/10.1137/1104031}{doi:10.1137/1104031}.
+\bibitem{MMP21} M.~Magsino, D.~G. Mixon and H.~Parshall, Kesten--McKay law for random subensembles of Paley equiangular tight frames, \emph{Constr. Approx.} \textbf{53} (2021), 381--402, \href{https://doi.org/10.1007/s00365-020-09516-z}{doi:10.1007/s00365-020-09516-z}.
+\bibitem{Mal20} C.~Male, Traffic distributions and independence: permutation invariant random matrices and the three notions of independence, \emph{Mem. Amer. Math. Soc.} \textbf{267} (2020), no.~1300, \href{https://arxiv.org/abs/1111.4662}{arXiv:1111.4662}.
+\bibitem{McD89} C.~McDiarmid, On the method of bounded differences, in \emph{Surveys in Combinatorics, 1989}, Cambridge University Press, 1989, 148--188, \href{https://doi.org/10.1017/CBO9781107359949.008}{doi:10.1017/CBO9781107359949.008}.
+\bibitem{MS12} J.~A. Mingo and R.~Speicher, Sharp bounds for sums associated to graphs of matrices, \emph{J. Funct. Anal.} \textbf{262} (2012), 2272--2288, \href{https://doi.org/10.1016/j.jfa.2011.12.010}{doi:10.1016/j.jfa.2011.12.010}.
+\bibitem{NS06} A.~Nica and R.~Speicher, \emph{Lectures on the combinatorics of free probability}, Cambridge University Press, 2006.
+\bibitem{NSS02} A.~Nica, D.~Shlyakhtenko and R.~Speicher, Operator-valued distributions. I. Characterizations of freeness, \emph{Int. Math. Res. Not.} (2002), 1509--1538, \href{https://doi.org/10.1155/S1073792802201038}{doi:10.1155/S1073792802201038}.
+\bibitem{NW61} C.~St.~J.~A. Nash-Williams, Edge-disjoint spanning trees of finite graphs, \emph{J. London Math. Soc.} \textbf{36} (1961), 445--450, \href{https://doi.org/10.1112/jlms/s1-36.1.445}{doi:10.1112/jlms/s1-36.1.445}.
+\bibitem{Tro08} J.~A. Tropp, Norms of random submatrices and sparse approximation, \emph{C. R. Math. Acad. Sci. Paris} \textbf{346} (2008), no.~23--24, 1271--1274, \href{https://doi.org/10.1016/j.crma.2008.10.008}{doi:10.1016/j.crma.2008.10.008}.
+\bibitem{Tut61} W.~T. Tutte, On the problem of decomposing a graph into $n$ connected factors, \emph{J. London Math. Soc.} \textbf{36} (1961), 221--230, \href{https://doi.org/10.1112/jlms/s1-36.1.221}{doi:10.1112/jlms/s1-36.1.221}.
+\bibitem{Voi91} D.~Voiculescu, Limit laws for random matrices and free products, \emph{Invent. Math.} \textbf{104} (1991), 201--220, \href{https://doi.org/10.1007/BF01245072}{doi:10.1007/BF01245072}.
+\bibitem{Wac80} K.~W. Wachter, The limiting empirical measure of multiple discriminant ratios, \emph{Ann. Statist.} \textbf{8} (1980), 937--957, \href{https://doi.org/10.1214/aos/1176345134}{doi:10.1214/aos/1176345134}.
+\bibitem{WZF24} T.~Wang, X.~Zhong and Z.~Fan, Universality of approximate message passing algorithms and tensor networks, \emph{Ann. Appl. Probab.} \textbf{34} (2024), 3943--3994, \href{https://doi.org/10.1214/24-AAP2056}{doi:10.1214/24-AAP2056}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\needspace{16\baselineskip}
+\section*{Table of notation}\label{app:notation}
+The third column says where a symbol is introduced, with a link to the sentence, and the last one the sections that use it.
+\begin{small}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+\toprule
+symbol & meaning & defined & used in section\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$i$, $j$, $k$, $l$, $m$, $a$, $b$ & running indices and vertex labels & \S\ref{sec:intro}, p.~\pageref{n:v} & \ref{sec:intro} -- \ref{sec:ex}\\
+$\E$, $\mathbb P$, $\tr$, $I$, $\C^d$ & expectation, probability, trace, identity, complex space & \S\ref{sec:intro}, p.~\pageref{n:v} & \ref{sec:intro} -- \ref{sec:ex}\\
+$v_k$, $d$, $n$, $\gamma$ & unit norm tight frame of $n$ vectors in $\C^d$; $d/n$ & \S\ref{sec:intro}, p.~\pageref{n:v} & \ref{sec:intro}, \ref{sec:frames}, \ref{sec:ex}\\
+$\alpha$, $\xi_k$, $Y$ & probability of keeping a vector; the indicators; $\gamma$ times the frame operator of the kept vectors & \S\ref{sec:intro}, p.~\pageref{n:al} & \ref{sec:intro}, \ref{sec:frames}, \ref{sec:ex}, \ref{sec:open}\\
+$\nu_{\alpha,\gamma}$, $p$, $q$ & the MANOVA law; free projections defining it & \S\ref{sec:intro}, p.~\pageref{n:nu} & \ref{sec:intro}, \ref{sec:frames}, \ref{sec:ex}\\
+$\mu$, $\varepsilon$ & coherence; average fourth coherence & \S\ref{sec:intro}, p.~\pageref{n:mu} & \ref{sec:intro}, \ref{sec:frames}, \ref{sec:ex}, \ref{sec:open}\\
+$G$, $S$, $\mathsf E(S)$ & finite abelian group; set of characters; its additive energy & \S\ref{sec:intro}, p.~\pageref{n:G} & \ref{sec:intro}, \ref{sec:frames}\\
+$\tau_n$, $A$, $\zeta_i$, $D$ & normalised trace; Hermitian matrix; variables and diagonal matrix & \S\ref{sec:intro}, p.~\pageref{n:tau} & \ref{sec:intro}, \ref{sec:ind}, \ref{sec:gen}\\
+$H$, $V$, $E$, $M_e$, $w_F$, $S(H)$ & directed graph, matrices on its edges, products and the closed sum & \S\ref{sec:sums}, p.~\pageref{n:H} & \ref{sec:sums}, \ref{sec:ind}, \ref{sec:frames}, \ref{sec:gen}\\
+$f$, $s$, $t$, $X$ & marked edge, its ends, and the open sum & \S\ref{sec:sums}, p.~\pageref{n:X} & \ref{sec:sums}, \ref{sec:ind}, \ref{sec:frames}\\
+tight & connected Eulerian with no cut of two edges & \S\ref{sec:sums}, p.~\pageref{n:tight} & \ref{sec:sums}, \ref{sec:ind}\\
+admissible & rows and columns of norm at most one & \S\ref{sec:sums}, p.~\pageref{n:adm} & \ref{sec:sums}, \ref{sec:ind}\\
+$\|F\|_2$ & normalised Frobenius norm of a matrix & \S\ref{sec:ind}, p.~\pageref{n:two} & \ref{sec:ind}, \ref{sec:frames}\\
+$p_e$, $R_e$ & polynomial and small part of a weight & \S\ref{sec:ind}, p.~\pageref{n:E} & \ref{sec:ind}, \ref{sec:frames}\\
+$\Phi$, $F$ & main part and error of an open sum & \S\ref{sec:ind}, p.~\pageref{n:Phi} & \ref{sec:ind}, \ref{sec:frames}, \ref{sec:gen}\\
+$P$, $\Xi$ & the projection $\gamma$ times the Gram matrix; $\operatorname{diag}(\xi_k)$ & \S\ref{sec:frames}, p.~\pageref{n:P} & \ref{sec:frames}, \ref{sec:ex}\\
+$\pi$, $\kappa_\pi$, $H_\pi$ & partition of positions, its cumulant product and graph & \S\ref{sec:frames}, p.~\pageref{n:pi} & \ref{sec:frames}, \ref{sec:gen}, \ref{sec:ex}\\
+$L$, $L^\perp$, $\ell$ & subgroup of $G$, the characters trivial on it, its order & \S\ref{sec:frames}, p.~\pageref{n:L} & \ref{sec:frames}\\
+$Q_r$, $\eta_k$, $\Gamma_{rs}$ & $\tr(Y-\alpha)^r$; $\xi_k-\alpha$; limit covariance & \S\ref{sec:frames}, p.~\pageref{n:T} & \ref{sec:frames}, \ref{sec:ex}\\
+$h_\pi$ & number of series classes of edges & \S\ref{sec:frames}, p.~\pageref{n:h} & \ref{sec:frames}, \ref{sec:ex}\\
+\end{longtable}
+\end{small}
+\end{document}
